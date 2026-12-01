@@ -5,6 +5,7 @@ kind: ClusterRole
 metadata:
   name: external-secrets-cert-controller
   labels:
+    
     helm.sh/chart: external-secrets-2.6.0
     app.kubernetes.io/name: external-secrets-cert-controller
     app.kubernetes.io/instance: external-secrets
@@ -13,75 +14,75 @@ metadata:
     app.kubernetes.io/metrics: "cert-controller"
 rules:
   - apiGroups:
-      - "apiextensions.k8s.io"
+    - "apiextensions.k8s.io"
     resources:
-      - "customresourcedefinitions"
+    - "customresourcedefinitions"
     verbs:
-      - "get"
-      - "list"
-      - "watch"
-      - "update"
-      - "patch"
+    - "get"
+    - "list"
+    - "watch"
+    - "update"
+    - "patch"
   - apiGroups:
-      - "admissionregistration.k8s.io"
+    - "admissionregistration.k8s.io"
     resources:
-      - "validatingwebhookconfigurations"
+    - "validatingwebhookconfigurations"
     verbs:
-      - "list"
-      - "watch"
-      - "get"
+    - "list"
+    - "watch"
+    - "get"
   - apiGroups:
-      - "admissionregistration.k8s.io"
+    - "admissionregistration.k8s.io"
     resources:
-      - "validatingwebhookconfigurations"
+    - "validatingwebhookconfigurations"
     resourceNames:
-      - "secretstore-validate"
-      - "externalsecret-validate"
+    - "secretstore-validate"
+    - "externalsecret-validate"
     verbs:
-      - "update"
-      - "patch"
+    - "update"
+    - "patch"
   - apiGroups:
-      - ""
+    - ""
     resources:
-      - "endpoints"
+    - "endpoints"
     verbs:
-      - "list"
-      - "get"
-      - "watch"
+    - "list"
+    - "get"
+    - "watch"
   - apiGroups:
-      - "discovery.k8s.io"
+    - "discovery.k8s.io"
     resources:
-      - "endpointslices"
+    - "endpointslices"
     verbs:
-      - "list"
-      - "get"
-      - "watch"
+    - "list"
+    - "get"
+    - "watch"
   - apiGroups:
-      - ""
+    - ""
     resources:
-      - "events"
+    - "events"
     verbs:
-      - "create"
-      - "patch"
+    - "create"
+    - "patch"
   - apiGroups:
-      - ""
+    - ""
     resources:
-      - "secrets"
+    - "secrets"
     verbs:
-      - "get"
-      - "list"
-      - "watch"
-      - "update"
-      - "patch"
+    - "get"
+    - "list"
+    - "watch"
+    - "update"
+    - "patch"
   - apiGroups:
-      - "coordination.k8s.io"
+    - "coordination.k8s.io"
     resources:
-      - "leases"
+    - "leases"
     verbs:
-      - "get"
-      - "create"
-      - "update"
-      - "patch"
+    - "get"
+    - "create"
+    - "update"
+    - "patch"
 ---
 # Source: external-secrets/charts/external-secrets/templates/cert-controller-rbac.yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -89,6 +90,7 @@ kind: ClusterRoleBinding
 metadata:
   name: external-secrets-cert-controller
   labels:
+    
     helm.sh/chart: external-secrets-2.6.0
     app.kubernetes.io/name: external-secrets-cert-controller
     app.kubernetes.io/instance: external-secrets
