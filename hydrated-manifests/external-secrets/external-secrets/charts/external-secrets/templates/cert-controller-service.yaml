@@ -6,6 +6,7 @@ metadata:
   name: external-secrets-cert-controller-metrics
   namespace: external-secrets
   labels:
+    
     helm.sh/chart: external-secrets-2.6.0
     app.kubernetes.io/name: external-secrets-cert-controller
     app.kubernetes.io/instance: external-secrets
@@ -15,10 +16,10 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - port: 8080
-      protocol: TCP
-      targetPort: metrics
-      name: metrics
+  - port: 8080
+    protocol: TCP
+    targetPort: metrics
+    name: metrics
   selector:
     app.kubernetes.io/name: external-secrets-cert-controller
     app.kubernetes.io/instance: external-secrets
