@@ -5,10 +5,10 @@ kind: ClusterRole
 metadata:
   name: external-secrets-controller
   labels:
-    helm.sh/chart: external-secrets-2.7.0
+    helm.sh/chart: external-secrets-2.8.0
     app.kubernetes.io/name: external-secrets
     app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/version: "v2.7.0"
+    app.kubernetes.io/version: "v2.8.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   - apiGroups:
@@ -72,6 +72,7 @@ rules:
     - "fakes"
     - "gcraccesstokens"
     - "githubaccesstokens"
+    - "gitlabdeploytokens"
     - "quayaccesstokens"
     - "passwords"
     - "sshkeys"
@@ -158,10 +159,10 @@ kind: ClusterRole
 metadata:
   name: external-secrets-view
   labels:
-    helm.sh/chart: external-secrets-2.7.0
+    helm.sh/chart: external-secrets-2.8.0
     app.kubernetes.io/name: external-secrets
     app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/version: "v2.7.0"
+    app.kubernetes.io/version: "v2.8.0"
     app.kubernetes.io/managed-by: Helm
     rbac.authorization.k8s.io/aggregate-to-view: "true"
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
@@ -190,6 +191,7 @@ rules:
     - "fakes"
     - "gcraccesstokens"
     - "githubaccesstokens"
+    - "gitlabdeploytokens"
     - "quayaccesstokens"
     - "passwords"
     - "sshkeys"
@@ -210,10 +212,10 @@ kind: ClusterRole
 metadata:
   name: external-secrets-edit
   labels:
-    helm.sh/chart: external-secrets-2.7.0
+    helm.sh/chart: external-secrets-2.8.0
     app.kubernetes.io/name: external-secrets
     app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/version: "v2.7.0"
+    app.kubernetes.io/version: "v2.8.0"
     app.kubernetes.io/managed-by: Helm
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
     rbac.authorization.k8s.io/aggregate-to-admin: "true"
@@ -242,6 +244,7 @@ rules:
     - "fakes"
     - "gcraccesstokens"
     - "githubaccesstokens"
+    - "gitlabdeploytokens"
     - "quayaccesstokens"
     - "passwords"
     - "sshkeys"
@@ -266,10 +269,10 @@ metadata:
   name: external-secrets-servicebindings
   labels:
     servicebinding.io/controller: "true"
-    helm.sh/chart: external-secrets-2.7.0
+    helm.sh/chart: external-secrets-2.8.0
     app.kubernetes.io/name: external-secrets
     app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/version: "v2.7.0"
+    app.kubernetes.io/version: "v2.8.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   - apiGroups:
@@ -288,10 +291,10 @@ kind: ClusterRoleBinding
 metadata:
   name: external-secrets-controller
   labels:
-    helm.sh/chart: external-secrets-2.7.0
+    helm.sh/chart: external-secrets-2.8.0
     app.kubernetes.io/name: external-secrets
     app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/version: "v2.7.0"
+    app.kubernetes.io/version: "v2.8.0"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -309,10 +312,10 @@ metadata:
   name: external-secrets-leaderelection
   namespace: external-secrets
   labels:
-    helm.sh/chart: external-secrets-2.7.0
+    helm.sh/chart: external-secrets-2.8.0
     app.kubernetes.io/name: external-secrets
     app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/version: "v2.7.0"
+    app.kubernetes.io/version: "v2.8.0"
     app.kubernetes.io/managed-by: Helm
 rules:
   - apiGroups:
@@ -348,10 +351,10 @@ metadata:
   name: external-secrets-leaderelection
   namespace: external-secrets
   labels:
-    helm.sh/chart: external-secrets-2.7.0
+    helm.sh/chart: external-secrets-2.8.0
     app.kubernetes.io/name: external-secrets
     app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/version: "v2.7.0"
+    app.kubernetes.io/version: "v2.8.0"
     app.kubernetes.io/managed-by: Helm
 roleRef:
   apiGroup: rbac.authorization.k8s.io
